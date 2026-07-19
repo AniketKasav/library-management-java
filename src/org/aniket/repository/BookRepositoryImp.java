@@ -5,18 +5,20 @@ import org.aniket.model.BookModel;
 public class BookRepositoryImp implements BookRepository {
 	
 
-	BookModel model[];
+	private static BookModel model[];
 	int index;
+	private static int bookSize=5;
 	public BookRepositoryImp(){
-		model=new BookModel[5];
+		model=new BookModel[bookSize];
 		index=0;
+		System.out.println("Library Capacity "+bookSize);
 	}
 	
 	@Override
 	public boolean isAddBook(BookModel model) {
 		if(index<5) {
 			model.setId(index+1);
-			this.model[index]=model;
+			BookRepositoryImp.model[index]=model;
 			index++;
 			return true;
 		}else {
@@ -27,6 +29,10 @@ public class BookRepositoryImp implements BookRepository {
 	@Override
 	public BookModel[] getAllBook() {
 		return model;
+	}
+	
+	public static int getTotalBookCount() {
+		return bookSize;
 	}
 	
 }

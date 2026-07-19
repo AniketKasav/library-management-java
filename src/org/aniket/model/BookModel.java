@@ -5,6 +5,14 @@ public class BookModel {
 	private String name;
 	private String author;
 	private int price;
+	private boolean status;
+	public boolean isStatus() {
+		return status;
+	}
+
+	public void setStatus(boolean status) {
+		this.status = status;
+	}
 
 	public BookModel(){
 		

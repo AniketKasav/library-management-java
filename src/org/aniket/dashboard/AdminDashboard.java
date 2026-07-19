@@ -3,11 +3,13 @@ package org.aniket.dashboard;
 import java.util.*;
 
 import org.aniket.model.BookModel;
+import org.aniket.model.MemberModel;
 import org.aniket.service.*;
 
 public class AdminDashboard {
 	int choice;
 	BookService BookService=new BookServiceImp();
+	MemberService memService=new MemberServiceImp();
 	public AdminDashboard(){
 		Scanner sc=new Scanner(System.in);
 		do {
@@ -17,9 +19,9 @@ public class AdminDashboard {
 			System.out.println("4.DELETE BOOK");
 			System.out.println("5.SEARCH BOOK");
 			System.out.println("6.ADD NEW MEMBER");
-			System.out.println("7.VIEW ALL NUMBER");
+			System.out.println("7.VIEW ALL MEMBER");
 			System.out.println("8.ISSUE BOOK TO MEMBER");
-			System.out.println("9.COLLECT BOOK FROM MEMBER");
+			System.out.println("9.VIEW ALLOCATED BOOKS BY MEMBERWISE");
 			System.out.println("Enter Your Choice");
 			choice = sc.nextInt();
 			sc.nextLine();
@@ -66,7 +68,45 @@ public class AdminDashboard {
 				System.out.println("Enter id of book you want to search");
 				id=sc.nextInt();
 				BookService.searchBook(id);
+				
+			case 6:
+				System.out.println("Enter member name, email, contact and deposite amount");
+				name=sc.nextLine();
+				String email=sc.nextLine();
+				String contact=sc.nextLine();
+				int damount=sc.nextInt();
+				sc.nextLine();
+				MemberModel memmodel=new MemberModel();
+				memmodel.setName(name);
+				memmodel.setEmail(email);
+				memmodel.setContact(contact);
+				memmodel.setDeposite(damount);
+				result=memService.isAddMember(memmodel);
+				if(result) {
+					System.out.println("Member Added Successfully.....");
+				}else {
+					System.out.println("Member is not added...");
+				}
+				break;
+			case 7:
+				memService.showMembers();
+				break;
+				
+			case 8:
+				System.out.println("Enter bookId and memID");
+				int bookId=sc.nextInt();
+				int memID=sc.nextInt();
+				result=memService.isAllocateBook(bookId, memID);
+				if(result) {
+					System.out.println("Book is allocated");
+				}else {
+					System.out.println("Book is not allocated because either member id or book id is not exist");
+				}
+				break;
 			
+			case 9:
+				memService.showMemberWiseBooksDetails();
+				break;
 			default:
 				System.out.println("Wrong Choice");
 			}
