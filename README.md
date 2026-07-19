@@ -216,7 +216,9 @@ java -cp bin org.aniket.client.LibraryManagementSystem
 **Aniket Kasav**
 *Java Developer | OOP Enthusiast*
 
-[![GitHub](https://img.shields.io/badge/GitHub-AniketKasav-181717?style=for-the-badge&logo=github)](https://github.com/AniketKasav)
+<a href="https://github.com/AniketKasav">
+  <img src="https://img.shields.io/badge/GitHub-AniketKasav-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+</a>
 
 </div>
 
