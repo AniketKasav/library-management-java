@@ -5,13 +5,17 @@ public class BookModel {
 	private String name;
 	private String author;
 	private int price;
-	private boolean status;
-	public boolean isStatus() {
-		return status;
+	private boolean allocated;
+	
+
+	
+
+	public boolean isAllocated() {
+		return allocated;
 	}
 
-	public void setStatus(boolean status) {
-		this.status = status;
+	public void setAllocated(boolean allocated) {
+		this.allocated = allocated;
 	}
 
 	public BookModel(){

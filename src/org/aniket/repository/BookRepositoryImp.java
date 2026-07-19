@@ -11,7 +11,7 @@ public class BookRepositoryImp implements BookRepository {
 	public BookRepositoryImp(){
 		model=new BookModel[bookSize];
 		index=0;
-		System.out.println("Library Capacity "+bookSize);
+		//System.out.println("Library Capacity "+bookSize);
 	}
 	
 	@Override

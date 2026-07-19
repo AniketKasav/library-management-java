@@ -8,11 +8,14 @@ import org.aniket.service.*;
 
 public class AdminDashboard {
 	int choice;
-	BookService BookService=new BookServiceImp();
-	MemberService memService=new MemberServiceImp();
-	public AdminDashboard(){
+	BookService BookService;
+	MemberService memService;
+	public AdminDashboard(BookService bookService,MemberService memService){
+		 this.BookService = bookService;
+		 this.memService = memService;
 		Scanner sc=new Scanner(System.in);
 		do {
+			System.out.println("Library Capacity "+bookService.getLibraryCapacity());
 			System.out.println("1.ADD NEW BOOK");
 			System.out.println("2.VIEW BOOKS");
 			System.out.println("3.UPDATE BOOK");
@@ -68,6 +71,7 @@ public class AdminDashboard {
 				System.out.println("Enter id of book you want to search");
 				id=sc.nextInt();
 				BookService.searchBook(id);
+				break;
 				
 			case 6:
 				System.out.println("Enter member name, email, contact and deposite amount");

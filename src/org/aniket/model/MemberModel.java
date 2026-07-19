@@ -8,18 +8,30 @@ public class MemberModel extends UserModel {
 	private int bookCount;
 	private int bookCharges;
 	int index=0;
+	int historyIndex=0;
 	
 	private BookModel book[]=new BookModel[BookRepositoryImp.getTotalBookCount()];
+	private BookModel historyBook[]=new BookModel[BookRepositoryImp.getTotalBookCount()];
 	
+	public BookModel[] getHistoryBook() {
+		return historyBook;
+	}
+
+	public void setHistoryBook(BookModel historyBook) {
+		this.historyBook[historyIndex] = historyBook;
+		historyIndex++;
+	}
+
 	public MemberModel(int id,String name,String email,String contact) {
 		super(id,name,email,contact);
 	}
 	
 	public MemberModel(String email,String contact) {
 		super(email,contact);
-		System.out.println("Member Login Successfully...");
+		//System.out.println("Member Login Successfully...");
 		int libSize=BookRepositoryImp.getTotalBookCount();
 		book=new BookModel[libSize];
+		historyBook=new BookModel[libSize];
 		
 	}
 	

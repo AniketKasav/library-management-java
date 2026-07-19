@@ -11,7 +11,7 @@ public class MemberRepositoryImp implements MemberRepository{
 		index=0;
 	}
 	@Override
-	public boolean isAddMember(MemberModel model) {
+	public boolean isAddMember(MemberModel model) {                           
 		
 		if(index<3) {
 			model.setId(index+1);

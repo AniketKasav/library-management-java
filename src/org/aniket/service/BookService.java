@@ -8,4 +8,5 @@ public interface BookService {
 	public void deleteBook(int id);
 	public void searchBook(int id);
 	public void updateBook(int id,BookModel model);
+	public int getLibraryCapacity();
 }
